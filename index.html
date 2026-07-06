@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Primer Mes, Mi Amor</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe3e3 0%, #fbc5c5 100%);
+            font-family: 'Montserrat', sans-serif;
+            color: #4a4a4a;
+            overflow-x: hidden;
+            padding-bottom: 50px;
+        }
+
+        /* Corazones flotantes de fondo */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Encabezado Principal */
+        header {
+            text-align: center;
+            padding: 60px 20px 20px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #d63447;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #7d7d7d;
+        }
+
+        /* Sección del Contador */
+        .counter-section {
+            background: rgba(255, 255, 255, 0.85);
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .counter-title {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #d63447;
+        }
+
+        .clock {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .time-box {
+            background: #d63447;
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            min-width: 70px;
+            box-shadow: 0 4px 10px rgba(214, 52, 71, 0.3);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .time-box label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        /* Carta de Amor */
+        .love-letter {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 5px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            position: relative;
+            border-left: 5px solid #d63447;
+        }
+
+        .love-letter p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Galería de Fotos Bonita */
+        .gallery-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d63447;
+            margin-bottom: 30px;
+        }
+
+        .grid-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 12px 12px 25px 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transform: rotate(calc(var(--r, 0) * 1deg));
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .photo-card:nth-child(even) { --r: 2; }
+        .photo-card:nth-child(odd) { --r: -2; }
+
+        .photo-card:hover {
+            transform: scale(1.05) rotate(0deg);
+            z-index: 10;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .photo-caption {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            margin-top: 15px;
+            color: #4a4a4a;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: #d63447;
+            animation: float 5s linear infinite;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <header>
+        <h1>¡Feliz Primer Mes, Mi Amor!</h1>
+        <div class="subtitle">06 de Junio - Donde empezó nuestra historia</div>
+    </header>
+
+    <section class="counter-section">
+        <div class="counter-title">Tiempo compartiendo nuestras vidas:</div>
+        <div class="clock">
+            <div class="time-box">
+                <span id="days">00</span>
+                <label>Días</label>
+            </div>
+            <div class="time-box">
+                <span id="hours">00</span>
+                <label>Horas</label>
+            </div>
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <label>Minutos</label>
+            </div>
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <label>Segundos</label>
+            </div>
+        </div>
+    </section>
+
+    <section class="love-letter">
+        <p><strong>Mi vida,</strong></p>
+        <p>Hoy celebramos nuestro primer mes juntos, y no puedo evitar sonreír al recordar el <b>06 de junio</b>, el día exacto en que todo comenzó. Ha sido un mes lleno de risas, de momentos compartidos y de ver cómo encajamos de una forma tan bonita y natural.</p>
+        <p>Me encanta ver la hermosa familia que somos, compartir momentos desde una cena alegre hasta los instantes más sencillos. Gracias por cada sonrisa, por tus abrazos y por hacer de este primer mes el inicio de algo maravilloso.</p>
+        <p>¡Te amo hoy y cada día más!</p>
+    </section>
+
+    <section class="gallery-container">
+        <div class="gallery-title">Nuestros hermosos momentos</div>
+        <div class="grid-gallery">
+            
+            <div class="photo-card">
+                <img src="img/foto1.jpeg" alt="Nuestro amor">
+                <div class="photo-caption">Tú y yo, siempre tiernos</div>
+            </div>
+
+            <div class="photo-card">
+                <img src="img/Nosotros.jpg" alt="Compartiendo en familia">
+                <div class="photo-caption">Risas compartidas en familia</div>
+            </div>
+
+            <div class="photo-card">
+                <img src="img/foto3.jpeg" alt="Momentos felices">
+                <div class="photo-caption">Nuestra felicidad completa</div>
+            </div>
+
+            <div class="photo-card">
+                <img src="img/foto4.jpeg" alt="Juntos">
+                <div class="photo-caption">Miradas que lo dicen todo</div>
+            </div>
+
+            <div class="photo-card">
+                <img src="img/foto5.jpeg" alt="Nuestros príncipes">
+                <div class="photo-caption">Nuestros pequeños príncipes</div>
+            </div>
+
+            <div class="photo-card">
+                <img src="img/foto6.jpeg" alt="Bajo las luces">
+                <div class="photo-caption">Bajo una noche mágica</div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        // Configura aquí la fecha de inicio (Año, Mes [0-11], Día, Hora, Minutos)
+        // Nota: Junio es el mes 5 en JavaScript (0 = Enero, 11 = Diciembre)
+        const startDate = new Date(2026, 5, 6, 0, 0, 0); 
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = String(days).padStart(2, '0');
+            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+        }
+
+        // Actualizar reloj cada segundo
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // Generador de corazones flotantes de fondo
+        function createHeart() {
+            const heartsBg = document.getElementById('heartsBg');
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 1 + 1) + 'rem';
+            
+            heartsBg.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Crear un corazón cada 400 milisegundos
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
